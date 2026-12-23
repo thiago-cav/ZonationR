@@ -25,3 +25,63 @@ test_that("feature_list creates a valid output file", {
   unlink(temp_dir, recursive = TRUE)
   unlink(output_file)
 })
+
+test_that("feature_list supports weight groups", {
+
+  withr::local_dir(withr::local_tempdir())
+
+  file.create(c("sp1.tif", "sp2.tif", "sp3.tif"))
+
+  feature_list(
+    spp_file_dir = ".",
+    weight = c(1, 2, 1),
+    group = c(3, 3, 4),
+    weight_group = c(1, 1, 2)
+  )
+
+  result <- read.table("feature_list.txt", header = TRUE)
+
+  expect_equal(result$weight, c(1, 2, 1))
+  expect_equal(result$group, c(3, 3, 4))
+  expect_equal(result$wgrp, c(1, 1, 2))
+})
+
+test_that("feature_list assigns default weights to weight groups", {
+
+  withr::local_dir(withr::local_tempdir())
+
+  file.create(c("sp1.tif", "sp2.tif", "sp3.tif"))
+
+  feature_list(
+    spp_file_dir = ".",
+    weight_group = 1
+  )
+
+  result <- read.table("feature_list.txt", header = TRUE)
+
+  expect_equal(result$weight, c(1, 1, 1))
+  expect_equal(result$wgrp, c(1, 1, 1))
+})
+
+
+test_that("feature_list rejects invalid weight groups", {
+
+  withr::local_dir(withr::local_tempdir())
+
+  file.create(c("sp1.tif", "sp2.tif", "sp3.tif"))
+
+  expect_error(
+    feature_list(".", weight_group = c(1, 2)),
+    "must have length"
+  )
+
+  expect_error(
+    feature_list(".", weight_group = c(1, 1.5, 2)),
+    "integer group IDs"
+  )
+
+  expect_error(
+    feature_list(".", weight_group = c(1, NA, 2)),
+    "integer group IDs"
+  )
+})

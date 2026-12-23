@@ -10,7 +10,7 @@
 #'   installed.
 #' @param flags Flags that control which analysis options are used. Used to
 #'   include single letter codes that switch analysis options on. Available
-#'   options are: a, w, g, h, x, X, t.
+#'   options are: a, w, W, g, h, x, X, t.
 #' @param area Optional non-negative integer specifying the administrative unit
 #'   to analyze. The value corresponds to an integer ID in the analysis area
 #'   mask raster. Requires "a" to be included in `flags`.
@@ -96,7 +96,7 @@ command_file <- function(os = "os_detection",
 
   # Validate flags
   if (flags != "") {
-    allowed_flags <- c("a", "w", "g", "h", "x", "X", "t")
+    allowed_flags <- c("a", "w", "W", "g", "h", "x", "X", "t")
     flag_chars <- strsplit(flags, "")[[1]]
 
     invalid_flags <- setdiff(flag_chars, allowed_flags)

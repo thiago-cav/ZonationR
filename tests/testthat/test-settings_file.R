@@ -37,3 +37,35 @@ test_that("settings_file creates correct .z5 file", {
     expect_true(any(grepl(paste0("cost layer = ", cost), lines)))
   })
 })
+
+
+test_that("settings_file supports weight groups", {
+
+  withr::local_dir(withr::local_tempdir())
+
+  settings_file(
+    feature_list_file = "feature_list.txt",
+    weight_groups_file = "weight_groups.txt"
+  )
+
+  result <- readLines("settings_file.z5")
+
+  expect_true(
+    "weight groups file = weight_groups.txt" %in% result
+  )
+})
+
+test_that("settings_file omits weight groups when not specified", {
+
+  withr::local_dir(withr::local_tempdir())
+
+  settings_file(
+    feature_list_file = "feature_list.txt"
+  )
+
+  result <- readLines("settings_file.z5")
+
+  expect_false(
+    any(grepl("weight groups file", result, fixed = TRUE))
+  )
+})

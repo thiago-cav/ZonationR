@@ -9,7 +9,8 @@ settings_file(
   external_solution_file = NULL,
   analysis_area_mask_layer = NULL,
   hierarchic_mask_layer = NULL,
-  cost_layer = NULL
+  cost_layer = NULL,
+  weight_groups_file = NULL
 )
 }
 \arguments{
@@ -27,6 +28,9 @@ and/or name of the hierarchic mask layer file.}
 
 \item{cost_layer}{A character string specifying the full path and/or name of
 the cost layer file.}
+
+\item{weight_groups_file}{A character string specifying the full path and/or
+name of the weight groups file.}
 }
 \value{
 A \code{.z5} file containing the specified settings.
@@ -52,6 +56,7 @@ withr::with_tempdir({
 \seealso{
 Other preprocessing:
 \code{\link[=command_file]{command_file()}},
-\code{\link[=feature_list]{feature_list()}}
+\code{\link[=feature_list]{feature_list()}},
+\code{\link[=weight_groups]{weight_groups()}}
 }
 \concept{preprocessing}
