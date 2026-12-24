@@ -59,7 +59,13 @@ Grid (.asc).</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">feature_list</span><span class="op">(</span><span class="va">spp_file_dir</span>, weight <span class="op">=</span> <span class="cn">NULL</span>, group <span class="op">=</span> <span class="cn">NULL</span>, threshold <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">feature_list</span><span class="op">(</span></span>
+<span>  <span class="va">spp_file_dir</span>,</span>
+<span>  weight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  group <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  threshold <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  weight_group <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -87,6 +93,13 @@ values for each raster. If thresholding is applied, values in the input
 raster below the threshold are set to zero. Layers that contain only zeros
 after thresholding are removed from the analysis.</p></dd>
 
+
+<dt id="arg-weight-group">weight_group<a class="anchor" aria-label="anchor" href="#arg-weight-group"></a></dt>
+<dd><p>An optional integer vector (<code>int</code>) specifying the
+weight group to which each feature belongs. A single value assigns all
+features to the same weight group. If individual weights are not
+specified, all features are given a weight of 1.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -97,7 +110,8 @@ additional attributes specified by the user.</p>
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other preprocessing:
 <code><a href="command_file.html">command_file()</a></code>,
-<code><a href="settings_file.html">settings_file()</a></code></p></div>
+<code><a href="settings_file.html">settings_file()</a></code>,
+<code><a href="weight_groups.html">weight_groups()</a></code></p></div>
     </div>
 
     <div class="section level2">

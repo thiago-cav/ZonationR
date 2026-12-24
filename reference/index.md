@@ -22,6 +22,8 @@ Preparing input data and generating necessary configuration files.
   : Create a feature list from raster files
 - [`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md)
   : Create a settings file for a Zonation analysis
+- [`weight_groups()`](https://thiago-cav.github.io/ZonationR/reference/weight_groups.md)
+  : Create a Zonation weight groups file
 
 ## Execution
 

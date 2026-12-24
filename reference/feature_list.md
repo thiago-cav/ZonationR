@@ -9,7 +9,13 @@ Supported raster formats include GeoTIFF (.tif, .tiff), ERDAS Imagine
 ## Usage
 
 ``` r
-feature_list(spp_file_dir, weight = NULL, group = NULL, threshold = NULL)
+feature_list(
+  spp_file_dir,
+  weight = NULL,
+  group = NULL,
+  threshold = NULL,
+  weight_group = NULL
+)
 ```
 
 ## Arguments
@@ -36,6 +42,13 @@ feature_list(spp_file_dir, weight = NULL, group = NULL, threshold = NULL)
   below the threshold are set to zero. Layers that contain only zeros
   after thresholding are removed from the analysis.
 
+- weight_group:
+
+  An optional integer vector (`int`) specifying the weight group to
+  which each feature belongs. A single value assigns all features to the
+  same weight group. If individual weights are not specified, all
+  features are given a weight of 1.
+
 ## Value
 
 A text file containing a feature list of rasters along with any
@@ -45,7 +58,8 @@ additional attributes specified by the user.
 
 Other preprocessing:
 [`command_file()`](https://thiago-cav.github.io/ZonationR/reference/command_file.md),
-[`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md)
+[`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md),
+[`weight_groups()`](https://thiago-cav.github.io/ZonationR/reference/weight_groups.md)
 
 ## Examples
 

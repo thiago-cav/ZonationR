@@ -13,7 +13,8 @@ settings_file(
   external_solution_file = NULL,
   analysis_area_mask_layer = NULL,
   hierarchic_mask_layer = NULL,
-  cost_layer = NULL
+  cost_layer = NULL,
+  weight_groups_file = NULL
 )
 ```
 
@@ -44,6 +45,11 @@ settings_file(
   A character string specifying the full path and/or name of the cost
   layer file.
 
+- weight_groups_file:
+
+  A character string specifying the full path and/or name of the weight
+  groups file.
+
 ## Value
 
 A `.z5` file containing the specified settings.
@@ -52,7 +58,8 @@ A `.z5` file containing the specified settings.
 
 Other preprocessing:
 [`command_file()`](https://thiago-cav.github.io/ZonationR/reference/command_file.md),
-[`feature_list()`](https://thiago-cav.github.io/ZonationR/reference/feature_list.md)
+[`feature_list()`](https://thiago-cav.github.io/ZonationR/reference/feature_list.md),
+[`weight_groups()`](https://thiago-cav.github.io/ZonationR/reference/weight_groups.md)
 
 ## Examples
 

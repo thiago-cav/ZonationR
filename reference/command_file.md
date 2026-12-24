@@ -34,7 +34,7 @@ command_file(
 
   Flags that control which analysis options are used. Used to include
   single letter codes that switch analysis options on. Available options
-  are: a, w, g, h, x, X, t.
+  are: a, w, W, g, h, x, X, t.
 
 - marginal_loss_mode:
 
@@ -73,7 +73,8 @@ A Zonation command file containing the specified analysis options.
 
 Other preprocessing:
 [`feature_list()`](https://thiago-cav.github.io/ZonationR/reference/feature_list.md),
-[`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md)
+[`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md),
+[`weight_groups()`](https://thiago-cav.github.io/ZonationR/reference/weight_groups.md)
 
 ## Examples
 

@@ -75,34 +75,35 @@
     
 <p><em>ZonationR</em> provides a set of single-letter flags that control
 analysis options through <code><a href="../reference/command_file.html">command_file()</a></code>. Certain flags
-require specific columns in the feature list (e.g., <code>weight</code>
-or <code>group</code>), while others need additional raster inputs
-supplied via <code><a href="../reference/settings_file.html">settings_file()</a></code>. As <strong>additional
-material to the function documentation</strong>, this vignette provides
-a guide to the available analysis flags and their relationships to
-feature and settings inputs, helping users better understand how to
-configure <em>ZonationR</em> workflows.</p>
+require specific columns in the feature list (e.g., <code>weight</code>,
+<code>wgrp</code>, or <code>group</code>), while others need additional
+raster or text files supplied via <code><a href="../reference/settings_file.html">settings_file()</a></code>. As
+<strong>additional material to the function documentation</strong>, this
+vignette provides a guide to the available analysis flags and their
+relationships to feature and settings inputs, helping users better
+understand how to configure <em>ZonationR</em> workflows.</p>
 <div class="section level3">
 <h3 id="feature-list">Feature list<a class="anchor" aria-label="anchor" href="#feature-list"></a>
 </h3>
 <p>The <code><a href="../reference/feature_list.html">feature_list()</a></code> function produces a file specifying
 biodiversity features (e.g., species or habitat distributions). Users
-can assign weights, groups, and thresholds to control prioritization.
-Columns in the feature list, such as <code>weight</code>,
-<code>group</code>, and <code>threshold</code>, are used by the
-prioritization algorithm according to the flags set in
-<code><a href="../reference/command_file.html">command_file()</a></code>.</p>
+can assign individual weights, weight groups, output groups, and
+thresholds. Columns in the feature list, such as <code>weight</code>,
+<code>wgrp</code>, <code>group</code>, and <code>threshold</code>, are
+used by Zonation according to the flags set in
+<code><a href="../reference/command_file.html">command_file()</a></code>. The <code>weight_group</code> argument is
+written to the <code>wgrp</code> column of the feature list.</p>
 <table class="table">
-<caption>Table 1. Arguments accepted by <code><a href="../reference/feature_list.html">feature_list()</a></code> and
-their parameter flags</caption>
+<caption>Table 1. Feature list columns and their associated analysis
+flags</caption>
 <colgroup>
-<col width="10%">
-<col width="16%">
-<col width="16%">
-<col width="56%">
+<col width="17%">
+<col width="14%">
+<col width="14%">
+<col width="52%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">Argument</th>
+<th align="left">FeatureListColumn</th>
 <th align="left">ParameterFlags</th>
 <th align="left">DataType</th>
 <th align="left">Explanation</th>
@@ -116,17 +117,23 @@ their parameter flags</caption>
 </tr>
 <tr class="even">
 <td align="left">weight</td>
-<td align="left">w</td>
+<td align="left">w, W</td>
 <td align="left">floating-point</td>
 <td align="left">Feature weight</td>
 </tr>
 <tr class="odd">
+<td align="left">wgrp</td>
+<td align="left">W</td>
+<td align="left">integer</td>
+<td align="left">Weight group number</td>
+</tr>
+<tr class="even">
 <td align="left">group</td>
 <td align="left">g</td>
 <td align="left">integer</td>
 <td align="left">Output group number</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">threshold</td>
 <td align="left">t</td>
 <td align="left">floating-point</td>
@@ -140,19 +147,20 @@ zero</td>
 <h3 id="settings-file">Settings file<a class="anchor" aria-label="anchor" href="#settings-file"></a>
 </h3>
 <p>The <code><a href="../reference/settings_file.html">settings_file()</a></code> function generates a configuration
-file that defines the inputs for a Zonation analysis. Some spatial
-inputs, such as analysis area masks or hierarchic masks, are optional
-but require activation via the corresponding flags in
+file that defines the inputs for a Zonation analysis. Some inputs, such
+as analysis area masks, hierarchic masks, or weight group definitions,
+are optional but require activation via the corresponding flags in
 <code><a href="../reference/command_file.html">command_file()</a></code>. File inputs include the feature list (i.e.,
 the output from the <code><a href="../reference/feature_list.html">feature_list()</a></code> function), optional
 external solutions (<code>external solution</code>), analysis area masks
 (<code>analysis area mask layer</code>), hierarchic masks
-(<code>hierarchic mask layer</code>), and cost layers
-(<code>cost layer</code>).</p>
+(<code>hierarchic mask layer</code>), cost layers
+(<code>cost layer</code>), and weight group definitions
+(<code>weight groups file</code>), which can be generated using
+<code><a href="../reference/weight_groups.html">weight_groups()</a></code>.</p>
 <table class="table">
-<caption>Table 2. Arguments accepted by
-<code><a href="../reference/settings_file.html">settings_file()</a></code>
-</caption>
+<caption>Table 2. Settings file parameters and their
+requirements</caption>
 <thead><tr class="header">
 <th align="left">FileParameter</th>
 <th align="left">CommandFlag</th>
@@ -184,6 +192,11 @@ external solutions (<code>external solution</code>), analysis area masks
 <td align="left">x, X</td>
 <td align="left">floating-point raster</td>
 </tr>
+<tr class="even">
+<td align="left">weight groups file</td>
+<td align="left">W</td>
+<td align="left">plain text file</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -193,25 +206,25 @@ external solutions (<code>external solution</code>), analysis area masks
 <p>Analysis options in <em>ZonationR</em> are controlled via
 single-letter flags specified in <code><a href="../reference/command_file.html">command_file()</a></code>. Some flags
 require corresponding columns in the feature list (e.g.,
-<code>weight</code>, <code>group</code>, <code>threshold</code>), while
-others require additional raster inputs supplied through
-<code><a href="../reference/settings_file.html">settings_file()</a></code>. The table below summarizes the available
-flags, the required feature list columns, and any additional raster
-inputs needed.</p>
+<code>weight</code>, <code>wgrp</code>, <code>group</code>, or
+<code>threshold</code>), while others require additional raster or text
+files supplied through <code><a href="../reference/settings_file.html">settings_file()</a></code>. The table below
+summarizes the available flags, the required feature list columns, and
+any additional inputs needed.</p>
 <table class="table">
 <caption>Table 3. Analysis flags available in <em>ZonationR</em> and
 their requirements</caption>
 <colgroup>
 <col width="5%">
-<col width="34%">
-<col width="20%">
-<col width="39%">
+<col width="40%">
+<col width="18%">
+<col width="35%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Flag</th>
 <th align="left">Explanation</th>
 <th align="left">FeatureListColumn</th>
-<th align="left">AdditionalRaster</th>
+<th align="left">AdditionalInput</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -227,30 +240,36 @@ their requirements</caption>
 <td align="left">-</td>
 </tr>
 <tr class="odd">
+<td align="left">W</td>
+<td align="left">Apply feature weights and weight groups</td>
+<td align="left">weight, wgrp</td>
+<td align="left">Weight groups file (text)</td>
+</tr>
+<tr class="even">
 <td align="left">g</td>
 <td align="left">Use output groups</td>
 <td align="left">group</td>
 <td align="left">-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">h</td>
 <td align="left">Hierarchic analysis</td>
 <td align="left">-</td>
 <td align="left">1 integer raster (hierarchic mask)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">x</td>
 <td align="left">Include cost in outputs only</td>
 <td align="left">-</td>
 <td align="left">1 floating-point raster</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">X</td>
 <td align="left">Include cost in prioritization</td>
 <td align="left">-</td>
 <td align="left">1 floating-point raster</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">t</td>
 <td align="left">Apply thresholding</td>
 <td align="left">threshold</td>

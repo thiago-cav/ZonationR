@@ -2,6 +2,14 @@
 
 ## ZonationR (development version)
 
+- Added support for weight group analyses in Zonation 5 through the new
+  [`weight_groups()`](https://thiago-cav.github.io/ZonationR/reference/weight_groups.md)
+  function and extensions to
+  [`feature_list()`](https://thiago-cav.github.io/ZonationR/reference/feature_list.md),
+  [`settings_file()`](https://thiago-cav.github.io/ZonationR/reference/settings_file.md),
+  and
+  [`command_file()`](https://thiago-cav.github.io/ZonationR/reference/command_file.md)
+  (flag `W`).
 - Added support for administrative units analysis in
   [`command_file()`](https://thiago-cav.github.io/ZonationR/reference/command_file.md)
   through the new `area` argument, allowing users to select individual
