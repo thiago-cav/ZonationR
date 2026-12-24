@@ -10,20 +10,21 @@ knitr::opts_chunk$set(
 ```
 
 
-*ZonationR* provides a set of single-letter flags that control analysis options through `command_file()`. Certain flags require specific columns in the feature list (e.g., `weight` or `group`), while others need additional raster inputs supplied via `settings_file()`. As **additional material to the function documentation**, this vignette provides a guide to the available analysis flags and their relationships to feature and settings inputs, helping users better understand how to configure *ZonationR* workflows.
+*ZonationR* provides a set of single-letter flags that control analysis options through `command_file()`. Certain flags require specific columns in the feature list (e.g., `weight`, `wgrp`, or `group`), while others need additional raster or text files supplied via `settings_file()`. As **additional material to the function documentation**, this vignette provides a guide to the available analysis flags and their relationships to feature and settings inputs, helping users better understand how to configure *ZonationR* workflows.
 
 ### Feature list
 
-The `feature_list()` function produces a file specifying biodiversity features (e.g., species or habitat distributions). Users can assign weights, groups, and thresholds to control prioritization. Columns in the feature list, such as `weight`, `group`, and `threshold`, are used by the prioritization algorithm according to the flags set in `command_file()`.
+The `feature_list()` function produces a file specifying biodiversity features (e.g., species or habitat distributions). Users can assign individual weights, weight groups, output groups, and thresholds. Columns in the feature list, such as `weight`, `wgrp`, `group`, and `threshold`, are used by Zonation according to the flags set in `command_file()`. The `weight_group` argument is written to the `wgrp` column of the feature list.
 
 ```{r feature-list-table, echo=FALSE}
 feature_list_table <- data.frame(
-  Argument = c("filename", "weight", "group", "threshold"),
-  ParameterFlags = c("-", "w", "g", "t"),
-  DataType = c("string", "floating-point", "integer", "floating-point"),
+  FeatureListColumn = c("filename", "weight", "wgrp", "group", "threshold"),
+  ParameterFlags = c("-", "w, W", "W", "g", "t"),
+  DataType = c("string", "floating-point", "integer", "integer", "floating-point"),
   Explanation = c(
     "Feature distribution file name",
     "Feature weight",
+    "Weight group number",
     "Output group number",
     "Numeric threshold below which values are cut to zero"
   )
@@ -31,50 +32,58 @@ feature_list_table <- data.frame(
 
 knitr::kable(
   feature_list_table,
-  caption = "Table 1. Arguments accepted by `feature_list()` and their parameter flags"
+  caption = "Table 1. Feature list columns and their associated analysis flags"
 )
 ```
 
 ### Settings file
 
-The `settings_file()` function generates a configuration file that defines the inputs for a Zonation analysis. Some spatial inputs, such as analysis area masks or hierarchic masks, are optional but require activation via the corresponding flags in `command_file()`. File inputs include the feature list (i.e., the output from the `feature_list()` function), optional external solutions (`external solution`), analysis area masks (`analysis area mask layer`), hierarchic masks (`hierarchic mask layer`), and cost layers (`cost layer`).
+The `settings_file()` function generates a configuration file that defines the inputs for a Zonation analysis. Some inputs, such as analysis area masks, hierarchic masks, or weight group definitions, are optional but require activation via the corresponding flags in `command_file()`. File inputs include the feature list (i.e., the output from the `feature_list()` function), optional external solutions (`external solution`), analysis area masks (`analysis area mask layer`), hierarchic masks (`hierarchic mask layer`), cost layers (`cost layer`), and weight group definitions (`weight groups file`), which can be generated using `weight_groups()`.
 
 ```{r settings-file-table, echo=FALSE}
 settings_file_table <- data.frame(
   FileParameter = c(
     "feature list file", "external solution", "analysis area mask layer",
-    "hierarchic mask layer", "cost layer"
+    "hierarchic mask layer", "cost layer", "weight groups file"
   ),
-  CommandFlag = c("always required", "--mode=LOAD", "a", "h", "x, X"),
-  RequiredFileType = c("plain text file", "floating-point raster", "integer raster", "integer raster", "floating-point raster")
+  CommandFlag = c("always required", "--mode=LOAD", "a", "h", "x, X", "W"),
+  RequiredFileType = c(
+    "plain text file", "floating-point raster", "integer raster",
+    "integer raster", "floating-point raster", "plain text file"
+  )
 )
 
 knitr::kable(
   settings_file_table,
-  caption = "Table 2. Arguments accepted by `settings_file()`"
+  caption = "Table 2. Settings file parameters and their requirements"
 )
 ```
 
 ### Command file
 
-Analysis options in *ZonationR* are controlled via single-letter flags specified in `command_file()`. Some flags require corresponding columns in the feature list (e.g., `weight`, `group`, `threshold`), while others require additional raster inputs supplied through `settings_file()`. The table below summarizes the available flags, the required feature list columns, and any additional raster inputs needed.
+Analysis options in *ZonationR* are controlled via single-letter flags specified in `command_file()`. Some flags require corresponding columns in the feature list (e.g., `weight`, `wgrp`, `group`, or `threshold`), while others require additional raster or text files supplied through `settings_file()`. The table below summarizes the available flags, the required feature list columns, and any additional inputs needed.
 
 ```{r flags-table, echo=FALSE}
 flags_table <- data.frame(
-  Flag = c("a", "w", "g", "h", "x", "X", "t"),
+  Flag = c("a", "w", "W", "g", "h", "x", "X", "t"),
   Explanation = c(
     "Use analysis area mask",
     "Apply feature weights",
+    "Apply feature weights and weight groups",
     "Use output groups",
     "Hierarchic analysis",
     "Include cost in outputs only",
     "Include cost in prioritization",
     "Apply thresholding"
   ),
-  FeatureListColumn = c("-", "weight", "group", "-", "-", "-", "threshold"),
-  AdditionalRaster = c(
+  FeatureListColumn = c(
+    "-", "weight", "weight, wgrp", "group",
+    "-", "-", "-", "threshold"
+  ),
+  AdditionalInput = c(
     "1 integer raster (analysis area)",
     "-",
+    "Weight groups file (text)",
     "-",
     "1 integer raster (hierarchic mask)",
     "1 floating-point raster",

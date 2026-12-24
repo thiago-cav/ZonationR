@@ -4,7 +4,13 @@
 \alias{feature_list}
 \title{Create a feature list from raster files}
 \usage{
-feature_list(spp_file_dir, weight = NULL, group = NULL, threshold = NULL)
+feature_list(
+  spp_file_dir,
+  weight = NULL,
+  group = NULL,
+  threshold = NULL,
+  weight_group = NULL
+)
 }
 \arguments{
 \item{spp_file_dir}{A character string specifying the directory containing
@@ -20,6 +26,11 @@ number for each raster.}
 values for each raster. If thresholding is applied, values in the input
 raster below the threshold are set to zero. Layers that contain only zeros
 after thresholding are removed from the analysis.}
+
+\item{weight_group}{An optional integer vector (\code{int}) specifying the
+weight group to which each feature belongs. A single value assigns all
+features to the same weight group. If individual weights are not
+specified, all features are given a weight of 1.}
 }
 \value{
 A text file containing a feature list of rasters along with any
@@ -46,6 +57,7 @@ withr::with_tempdir({
 \seealso{
 Other preprocessing:
 \code{\link[=command_file]{command_file()}},
-\code{\link[=settings_file]{settings_file()}}
+\code{\link[=settings_file]{settings_file()}},
+\code{\link[=weight_groups]{weight_groups()}}
 }
 \concept{preprocessing}

@@ -1,5 +1,8 @@
 # ZonationR (development version)
 
+* Added support for weight group analyses in Zonation 5 through the
+  new `weight_groups()` function and extensions to `feature_list()`,
+  `settings_file()`, and `command_file()` (flag `W`).
 * Added support for administrative units analysis in `command_file()` through the 
 new `area` argument, allowing users to select individual administrative units.
 

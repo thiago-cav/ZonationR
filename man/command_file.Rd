@@ -24,7 +24,7 @@ installed.}
 
 \item{flags}{Flags that control which analysis options are used. Used to
 include single letter codes that switch analysis options on. Available
-options are: a, w, g, h, x, X, t.}
+options are: a, w, W, g, h, x, X, t.}
 
 \item{marginal_loss_mode}{Character string specifying the marginal loss rule.
 Available options are "CAZ1", "CAZ2", "ABF", "CAZMAX", "LOAD", and "RAND".
@@ -79,6 +79,7 @@ withr::with_tempdir({
 \seealso{
 Other preprocessing:
 \code{\link[=feature_list]{feature_list()}},
-\code{\link[=settings_file]{settings_file()}}
+\code{\link[=settings_file]{settings_file()}},
+\code{\link[=weight_groups]{weight_groups()}}
 }
 \concept{preprocessing}

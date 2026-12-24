@@ -15,6 +15,8 @@
 #'   and/or name of the hierarchic mask layer file.
 #' @param cost_layer A character string specifying the full path and/or name of
 #'   the cost layer file.
+#' @param weight_groups_file A character string specifying the full path and/or
+#'   name of the weight groups file.
 #'
 #' @returns A `.z5` file containing the specified settings.
 #'
@@ -35,7 +37,8 @@ settings_file <- function(feature_list_file,
                           external_solution_file = NULL,
                           analysis_area_mask_layer = NULL,
                           hierarchic_mask_layer = NULL,
-                          cost_layer = NULL) {
+                          cost_layer = NULL,
+                          weight_groups_file = NULL) {
 
   # Hardcoded filename
   filename <- "settings_file.z5"
@@ -62,6 +65,12 @@ settings_file <- function(feature_list_file,
   }
   if (!is.null(cost_layer)) {
     writeLines(paste("cost layer =", cost_layer), con)
+  }
+  if (!is.null(weight_groups_file)) {
+    writeLines(
+      paste("weight groups file =", weight_groups_file),
+      con
+    )
   }
 
   # Close the connection

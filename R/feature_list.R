@@ -17,6 +17,10 @@
 #'   values for each raster. If thresholding is applied, values in the input
 #'   raster below the threshold are set to zero. Layers that contain only zeros
 #'   after thresholding are removed from the analysis.
+#' @param weight_group An optional integer vector (`int`) specifying the
+#'   weight group to which each feature belongs. A single value assigns all
+#'   features to the same weight group. If individual weights are not
+#'   specified, all features are given a weight of 1.
 #'
 #' @returns A text file containing a feature list of rasters along with any
 #'   additional attributes specified by the user.
@@ -39,7 +43,8 @@
 feature_list <- function(spp_file_dir,
                          weight = NULL,
                          group = NULL,
-                         threshold = NULL) {
+                         threshold = NULL,
+                         weight_group = NULL) {
 
   # Hardcoded values
   filename <- "feature_list.txt"
@@ -58,6 +63,30 @@ feature_list <- function(spp_file_dir,
 
   # Create the feature list dataframe, starting with filenames
   feature_list <- data.frame(filename = target_rasters)
+
+
+  # Add weight group membership
+  if (!is.null(weight_group)) {
+
+    if (!is.numeric(weight_group) ||
+        any(!is.finite(weight_group)) ||
+        any(weight_group != floor(weight_group))) {
+      stop("'weight_group' must contain integer group IDs.")
+    }
+
+    if (!(length(weight_group) %in% c(1L, nrow(feature_list)))) {
+      stop(
+        "'weight_group' must have length 1 or match ",
+        "the number of raster files."
+      )
+    }
+
+    if (is.null(weight)) {
+      feature_list$weight <- 1
+    }
+
+    feature_list$wgrp <- weight_group
+  }
 
   # Add non-null parameters to the dataframe
   if (!is.null(weight)) feature_list$weight <- weight
